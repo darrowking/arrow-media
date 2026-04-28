@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrow Media – Premium Wedding & Event Photography | Tamil Nadu</title>
+  <meta name="description" content="Arrow Media – South India's premier wedding & event videography studio. Cinematic storytelling for weddings, temple festivals, and live events. Based in Tamil Nadu." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Raleway:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS Animate on Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ─────────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────────── */
+    :root {
+      --navy:      #06101f;
+      --navy-mid:  #0d1e38;
+      --navy-soft: #12274d;
+      --gold:      #c9a84c;
+      --gold-light:#e8d08a;
+      --gold-dark: #9a7a2c;
+      --white:     #f8f5ef;
+      --off-white: #d6cfc4;
+      --text-dim:  #8a9ab5;
+      --glass-bg:  rgba(6,16,31,0.72);
+      --glass-border: rgba(201,168,76,0.22);
+
+      --font-display: 'Cinzel', serif;
+      --font-serif:   'Cormorant Garamond', serif;
+      --font-sans:    'Raleway', sans-serif;
+
+      --transition: cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Gold shimmer utility */
+    .gold-text {
+      background: linear-gradient(135deg, #c9a84c 0%, #f0d97a 40%, #c9a84c 60%, #9a7a2c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+      color: var(--off-white);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* Gold divider */
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.4rem auto;
+    }
+
+    /* ─────────────────────────────────────────────
+       SCROLLBAR
+    ───────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─────────────────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.4rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.5s var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 5%;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+
+    #navbar.scrolled .nav-logo { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    #navbar.scrolled .nav-links a { color: var(--off-white); }
+    #navbar.scrolled .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--navy) !important;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      padding: 10px 24px;
+      border-radius: 2px;
+      transition: opacity 0.3s, transform 0.3s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* Mobile hamburger */
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 5%;
+      cursor: pointer;
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none !important; }
+      .hamburger { display: flex; }
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO SECTION
+    ───────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-video-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6,16,31,0.35) 0%,
+        rgba(6,16,31,0.55) 50%,
+        rgba(6,16,31,0.9) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Decorative kolam-inspired pattern */
+    .hero-video-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 40%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.85);
+    }
+
+    /* Fallback gradient when no video */
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, #06101f 0%, #0d1e38 40%, #1a2e54 70%, #0d1e38 100%);
+      z-index: 0;
+    }
+
+    /* Decorative temple arch SVG overlay */
+    .hero-arch {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(700px, 90%);
+      height: 120px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-left: 1px solid rgba(201,168,76,0.1);
+      border-right: 1px solid rgba(201,168,76,0.1);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 0 5%;
+      max-width: 900px;
+    }
+
+    .hero-pre-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s var(--transition) forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s var(--transition) forwards;
+    }
+
+    .hero-subtitle-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.5vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--off-white);
+      letter-spacing: 0.04em;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s var(--transition) forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.1s var(--transition) forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-100%);
+      transition: transform 0.4s var(--transition);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(201,168,76,0.35); }
+    .btn-primary:hover::before { transform: translateX(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: all 0.35s var(--transition);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.5s ease forwards;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.7); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(28px); }
+    }
+
+    /* ─────────────────────────────────────────────
+       TRUST BAR
+    ───────────────────────────────────────────── */
+    #trust-bar {
+      background: linear-gradient(90deg, rgba(12,26,50,0.95), rgba(18,39,77,0.95));
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1.6rem 5%;
+    }
+
+    .trust-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .trust-label {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .trust-desc {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ─────────────────────────────────────────────
+       SERVICES SECTION
+    ───────────────────────────────────────────── */
+    #services {
+      padding: 8rem 5%;
+      background: var(--navy);
+    }
+
+    .services-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      position: relative;
+      padding: 2.8rem 2.4rem;
+      background: rgba(13,30,56,0.6);
+      border: 1px solid rgba(201,168,76,0.08);
+      cursor: default;
+      overflow: hidden;
+      transition: all 0.4s var(--transition);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.08);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.8rem;
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-desc {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .service-badge {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-top: 1px solid rgba(201,168,76,0.25);
+      padding-top: 0.8rem;
+    }
+
+    /* ─────────────────────────────────────────────
+       PACKAGES SECTION
+    ───────────────────────────────────────────── */
+    #packages {
+      padding: 8rem 5%;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+    }
+
+    .packages-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 3.5rem;
+    }
+
+    /* Category tabs */
+    .pkg-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      margin-bottom: 4.5rem;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 4.5rem;
+    }
+
+    .pkg-tab {
+      flex: 1;
+      min-width: 160px;
+      padding: 14px 20px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(201,168,76,0.15);
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pkg-tab:last-child { border-right: none; }
+
+    .pkg-tab.active {
+      background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(201,168,76,0.08));
+      color: var(--gold);
+    }
+
+    .pkg-tab:hover:not(.active) { color: var(--off-white); background: rgba(255,255,255,0.03); }
+
+    /* Package panels */
+    .pkg-panel { display: none; }
+    .pkg-panel.active { display: block; }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .pkg-card {
+      position: relative;
+      background: rgba(13,30,56,0.8);
+      border: 1px solid rgba(201,168,76,0.14);
+      border-radius: 2px;
+      padding: 2.5rem 2.2rem;
+      overflow: hidden;
+      transition: all 0.45s var(--transition);
+    }
+
+    .pkg-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(20,40,80,0.95) 0%, rgba(13,30,56,0.95) 100%);
+    }
+
+    .pkg-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 50px rgba(201,168,76,0.1);
+      border-color: rgba(201,168,76,0.45);
+    }
+
+    .pkg-badge {
+      position: absolute;
+      top: 1.4rem; right: 1.4rem;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 5px 12px;
+      border-radius: 1px;
+    }
+
+    .pkg-tier {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.6rem;
+    }
+
+    .pkg-emoji { font-size: 1.3rem; }
+
+    .pkg-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    .pkg-tagline {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-dim);
+      margin-bottom: 1.6rem;
+      line-height: 1.5;
+    }
+
+    .pkg-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 1.8rem;
+    }
+
+    .pkg-currency {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    .pkg-amount {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1;
+      background: linear-gradient(135deg, #e8d08a, var(--gold), #9a7a2c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .pkg-coverage {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 7px 14px;
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+      width: fit-content;
+    }
+
+    .pkg-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+      margin: 1.4rem 0;
+    }
+
+    .pkg-section-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .pkg-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pkg-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--off-white);
+      line-height: 1.4;
+    }
+
+    .pkg-features li .check {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pkg-features li strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .pkg-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    .pkg-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: livePulse 1.5s ease infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .pkg-cta {
+      width: 100%;
+      margin-top: 1.8rem;
+      padding: 15px;
+      border-radius: 2px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s var(--transition);
+      border: none;
+    }
+
+    .pkg-cta.gold-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: var(--navy);
+    }
+
+    .pkg-cta.gold-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+    }
+
+    .pkg-cta.outline-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+
+    .pkg-cta.outline-btn:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+    }
+
+    .pkg-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding-top: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─────────────────────────────────────────────
+       BOOKING FORM
+    ───────────────────────────────────────────── */
+    #booking {
+      padding: 8rem 5%;
+      background: var(--navy-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #booking::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .booking-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .booking-head {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .form-input, .form-select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 2px;
+      padding: 14px 18px;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: border-color 0.3s, background 0.3s;
+      outline: none;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .form-select option { background: var(--navy-mid); color: var(--white); }
+
+    /* Slider */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .form-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.2) 0%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .form-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--navy-mid);
+      box-shadow: 0 0 10px rgba(201,168,76,0.4);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    /* Toggle checkboxes */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .toggle-item {
+      position: relative;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: all 0.3s;
+      user-select: none;
+    }
+
+    .toggle-item input:checked + .toggle-label {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .toggle-check {
+      width: 16px; height: 16px;
+      border: 1px solid currentColor;
+      border-radius: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toggle-item input:checked + .toggle-label .toggle-check::after {
+      content: '✓';
+      font-size: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+    }
+
+    /* ─────────────────────────────────────────────
+       PORTFOLIO GALLERY
+    ───────────────────────────────────────────── */
+    #portfolio {
+      padding: 8rem 5%;
+      background: var(--navy);
+    }
+
+    .portfolio-head { text-align: center; margin-bottom: 4rem; }
+
+    /* Masonry-style grid */
+    .gallery-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      columns: 3;
+      column-gap: 1.2rem;
+    }
+
+    @media (max-width: 900px) { .gallery-grid { columns: 2; } }
+    @media (max-width: 550px) { .gallery-grid { columns: 1; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+      /* TODO: Replace background-color with <img> or YouTube thumbnail */
+    }
+
+    /* Placeholder cards with aspect ratios */
+    .gallery-item .gallery-thumb {
+      width: 100%;
+      display: block;
+      background: var(--navy-mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-item:nth-child(3n+1) .gallery-thumb { aspect-ratio: 4/5; }
+    .gallery-item:nth-child(3n+2) .gallery-thumb { aspect-ratio: 16/10; }
+    .gallery-item:nth-child(3n)   .gallery-thumb { aspect-ratio: 1/1; }
+
+    .gallery-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: rgba(201,168,76,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(6,16,31,0.85) 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover .gallery-thumb { transform: scale(1.04); }
+    .gallery-thumb { transition: transform 0.55s var(--transition); }
+
+    .gallery-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--off-white);
+    }
+
+    .gallery-cta-wrap {
+      text-align: center;
+      margin-top: 3.5rem;
+    }
+
+    /* ─────────────────────────────────────────────
+       TESTIMONIALS
+    ───────────────────────────────────────────── */
+    #testimonials {
+      padding: 8rem 5%;
+      background: var(--navy-mid);
+    }
+
+    .testi-head { text-align: center; margin-bottom: 4rem; }
+
+    .testi-track-wrap { overflow: hidden; position: relative; }
+
+    .testi-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.6s var(--transition);
+    }
+
+    .testi-card {
+      min-width: 350px;
+      max-width: 350px;
+      background: rgba(6,16,31,0.7);
+      border: 1px solid rgba(201,168,76,0.14);
+      padding: 2.2rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) { .testi-card { min-width: 290px; max-width: 290px; } }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.2rem;
+    }
+
+    .star { color: var(--gold); font-size: 0.9rem; }
+
+    .testi-text {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--off-white);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-soft), var(--navy-mid));
+      border: 2px solid rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .testi-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .testi-event {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .testi-google {
+      font-size: 0.62rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .testi-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .testi-btn {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .testi-btn:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); }
+
+    /* ─────────────────────────────────────────────
+       COMING SOON TEASER
+    ───────────────────────────────────────────── */
+    #coming-soon {
+      padding: 7rem 5%;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .teaser-box {
+      max-width: 780px;
+      margin: 0 auto;
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 4rem 3rem;
+      border-radius: 4px;
+      background: rgba(13,30,56,0.5);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .teaser-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .teaser-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      top: -100px; right: -80px;
+      pointer-events: none;
+    }
+
+    .teaser-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+    }
+
+    .teaser-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.2rem;
+    }
+
+    .teaser-desc {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--off-white);
+      max-width: 520px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    #footer {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 5rem 5% 2.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 840px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--off-white);
+      margin-bottom: 1.8rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--off-white);
+    }
+
+    .footer-contact-item i { color: var(--gold); flex-shrink: 0; }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      font-size: 0.87rem;
+      color: var(--off-white);
+      transition: color 0.3s;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─────────────────────────────────────────────
+       WHATSAPP FAB
+    ───────────────────────────────────────────── */
+    #wa-fab {
+      position: fixed;
+      bottom: 2.2rem;
+      right: 2.2rem;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .wa-tooltip {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 8px 14px;
+      border-radius: 4px;
+      max-width: 220px;
+      text-align: right;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s var(--transition);
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .wa-btn {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4);
+      animation: waPulse 3s ease infinite;
+      transition: transform 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .wa-btn:hover { transform: scale(1.1); }
+
+    @keyframes waPulse {
+      0%, 70%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+      35% { box-shadow: 0 6px 24px rgba(37,211,102,0.4), 0 0 0 16px rgba(37,211,102,0); }
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────────── */
+    .container { max-width: 1300px; margin: 0 auto; }
+
+    .text-center { text-align: center; }
+
+    .mt-3 { margin-top: 1.5rem; }
+    .mt-4 { margin-top: 2rem; }
+
+    /* AOS override — ensure initial state correct */
+    [data-aos] { will-change: transform, opacity; }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      #hero { height: 100svh; }
+      .hero-title { letter-spacing: 0.04em; }
+      .pkg-tabs { flex-direction: column; border-radius: 2px; }
+      .pkg-tab { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+      .pkg-tab:last-child { border-bottom: none; }
+      .teaser-box { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo gold-text">ARROW MEDIA</a>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#services" class="mob-link">Services</a>
+    <a href="#packages" class="mob-link">Packages</a>
+    <a href="#portfolio" class="mob-link">Portfolio</a>
+    <a href="#testimonials" class="mob-link">Reviews</a>
+    <a href="#booking" class="mob-link" style="color:var(--gold)">Book Now</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="hero">
+    <!-- Video background — swap src with your real video URL -->
+    <div class="hero-video-wrap">
+      <div class="hero-fallback"></div>
+      <!-- 
+        Uncomment and update src when you have your hero video:
+        <video id="hero-video" autoplay muted loop playsinline>
+          <source src="./assets/hero-reel.mp4" type="video/mp4" />
+        </video>
+      -->
+    </div>
+
+    <div class="hero-arch"></div>
+
+    <div class="hero-content">
+      <p class="hero-pre-title">South India's Premier Event Studio</p>
+      <h1 class="hero-title gold-text">ARROW<br>MEDIA</h1>
+      <p class="hero-subtitle-line">Capturing Your Unforgettable Moments, Perfectly Framed</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/917094126156?text=Hi%20Arrow%20Media%2C%20I%27d%20like%20to%20book%20a%20shoot." class="btn-primary" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book via WhatsApp
+        </a>
+        <a href="#portfolio" class="btn-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Watch Portfolio
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       TRUST BAR
+  ═══════════════════════════════════════ -->
+  <div id="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item" data-aos="fade-up" data-aos-delay="0">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">100+</div>
+          <div class="trust-desc">Events Covered</div>
+        </div>
+      </div>
+      <div class="trust-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">7 Days</div>
+          <div class="trust-desc">Album Proof Delivery</div>
+        </div>
+      </div>
+      <div class="trust-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">Multi-Cam</div>
+          <div class="trust-desc">Live Streaming Experts</div>
+        </div>
+      </div>
+      <div class="trust-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">Tamil Nadu</div>
+          <div class="trust-desc">Based, Pan-India Travel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════ -->
+  <section id="services">
+    <div class="services-head">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">Cinematic Storytelling<br>for Every Occasion</h2>
+      <div class="gold-divider"></div>
+      <p class="section-subtitle" style="margin:0 auto;">From sacred temple festivals to grand wedding receptions — we preserve every chapter of your story with precision and artistry.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <span class="service-num">01</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3 class="service-name">Wedding Photography &amp; Videography</h3>
+        <p class="service-desc">Full-day cinematic coverage capturing every ritual, emotion, and candid moment of your celebration.</p>
+        <span class="service-badge">Primary Service</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <span class="service-num">02</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <h3 class="service-name">Temple Festival Coverage</h3>
+        <p class="service-desc">Kovil Thiruvizha documentation with procession capture, multi-cam live streaming &amp; cinematic reels.</p>
+        <span class="service-badge">Heritage Specialist</span>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <span class="service-num">03</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        </div>
+        <h3 class="service-name">Multi-Camera Livestreaming</h3>
+        <p class="service-desc">Professional multi-cam broadcast setup with live graphic overlays — bring your event to a global audience.</p>
+        <span class="service-badge">Live Broadcast</span>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="240">
+        <span class="service-num">04</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3 class="service-name">Drone Aerial Coverage</h3>
+        <p class="service-desc">Breathtaking aerial perspectives of your venue, processions, and outdoor ceremonies from above.</p>
+        <span class="service-badge">Aerial Shots</span>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="320">
+        <span class="service-num">05</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 class="service-name">Corporate Events</h3>
+        <p class="service-desc">Polished corporate coverage — conferences, award nights, product launches &amp; brand activations.</p>
+        <span class="service-badge">Brand Ready</span>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+        <span class="service-num">06</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <h3 class="service-name">Special Functions</h3>
+        <p class="service-desc">Birthdays, puberty functions, baby showers — cherished milestones captured with warmth &amp; detail.</p>
+        <span class="service-badge">Family Moments</span>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="480">
+        <span class="service-num">07</span>
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+        </div>
+        <h3 class="service-name">Video Editing &amp; Reels</h3>
+        <p class="service-desc">Cinematic highlight reels, Instagram reels, BTS edits, and full-length event videos crafted in-house.</p>
+        <span class="service-badge">Post-Production</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PACKAGES
+  ═══════════════════════════════════════ -->
+  <section id="packages">
+    <div class="packages-head">
+      <span class="section-tag">Our Packages</span>
+      <h2 class="section-title">Crafted to Perfection,<br>Priced for Every Dream</h2>
+      <div class="gold-divider"></div>
+      <p class="section-subtitle" style="margin:0 auto;">Every package is a promise — to capture your story with artistry, deliver on time, and exceed expectations.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="pkg-tabs" role="tablist">
+      <button class="pkg-tab active" data-tab="weddings" role="tab">💍 Weddings &amp; Events</button>
+      <button class="pkg-tab" data-tab="temple" role="tab">🙏 Temple Festivals</button>
+      <button class="pkg-tab" data-tab="special" role="tab">🎉 Special Functions</button>
+    </div>
+
+    <!-- ── WEDDINGS PANEL ─────────────────── -->
+    <div class="pkg-panel active" id="panel-weddings">
+      <div class="pkg-grid">
+
+        <!-- THE GLIMPSE -->
+        <div class="pkg-card" data-aos="fade-up" data-package="The Glimpse Wedding Package" data-price="₹44,999">
+          <div class="pkg-tier">
+            <span class="pkg-emoji">🌟</span>
+            <h3 class="pkg-name">The Glimpse</h3>
+          </div>
+          <p class="pkg-tagline">Perfect for intimate weddings, engagements &amp; small celebrations.</p>
+          <div class="pkg-price">
+            <span class="pkg-currency">₹</span>
+            <span class="pkg-amount">44,999</span>
+          </div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            1 Day · Up to 8 Hours
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Photographer + 1 Videographer</li>
+          </ul>
+
+          <div class="pkg-section-label">Photography</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>150+ High-Resolution</strong> Edited Photos</li>
+            <li><span class="check">◆</span> 1 Outdoor Couple Photoshoot</li>
+          </ul>
+
+          <div class="pkg-section-label">Videography</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> Full Edited Event Video (USB Delivery)</li>
+            <li><span class="check">◆</span> Save the Date Video</li>
+          </ul>
+
+          <div class="pkg-section-label">Digital Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> Custom Digital Invitation Card Design</li>
+            <li><span class="check">◆</span> Private Online Gallery</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>1 Premium Custom-Designed Album</strong></li>
+            <li><span class="check">◆</span> 1 Complimentary Bride &amp; Groom Photo Frame</li>
+          </ul>
+
+          <div class="pkg-divider"></div>
+          <div style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);padding:10px 14px;border-radius:2px;font-size:0.78rem;color:var(--gold-light);">
+            🎁 <strong>Limited Offer:</strong> Free Drone Coverage &amp; Cinematic Highlight Reel + Instagram Reel for bookings before Dec 2025
+          </div>
+
+          <button class="pkg-cta outline-btn" onclick="bookPackage('The Glimpse Wedding Package', '₹44,999')">Enquire on WhatsApp</button>
+        </div>
+
+        <!-- THE PRECISION -->
+        <div class="pkg-card featured" data-aos="fade-up" data-aos-delay="120" data-package="The Precision Wedding Package" data-price="₹64,999">
+          <span class="pkg-badge">Most Popular</span>
+          <div class="pkg-tier">
+            <span class="pkg-emoji">🌟</span>
+            <h3 class="pkg-name">The Precision</h3>
+          </div>
+          <p class="pkg-tagline">Ideal for grander weddings, receptions &amp; multi-day celebrations.</p>
+          <div class="pkg-price">
+            <span class="pkg-currency">₹</span>
+            <span class="pkg-amount">64,999</span>
+          </div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            2 Days · Up to 8 Hrs/Day
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>1 Lead Photographer</strong> + 1 Videographer</li>
+            <li><span class="check">◆</span> <strong>1 Dedicated Candid Photographer/Videographer</strong></li>
+          </ul>
+
+          <div class="pkg-section-label">Photography</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>250+ High-Resolution</strong> Edited Photos</li>
+            <li><span class="check">◆</span> Outdoor Couple Photoshoot Included</li>
+          </ul>
+
+          <div class="pkg-section-label">Videography</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>Cinematic Highlight Reel</strong> (3–5 min, music-set)</li>
+            <li><span class="check">◆</span> Pre-Wedding Song Shoot &amp; Edit</li>
+            <li><span class="check">◆</span> Free Vertical Instagram Story Video</li>
+          </ul>
+
+          <div class="pkg-section-label">Aerial &amp; Extras</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>Drone Coverage Included</strong></li>
+            <li><span class="check">◆</span> Save the Date Video + Digital Invite</li>
+            <li><span class="check">◆</span> Private Online Gallery</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Premium Custom-Designed Album</li>
+            <li><span class="check">◆</span> 1 Separate Couple Album</li>
+            <li><span class="check">◆</span> 2 Complimentary Photo Frames</li>
+          </ul>
+
+          <button class="pkg-cta gold-btn" onclick="bookPackage('The Precision Wedding Package', '₹64,999')">Book This Package</button>
+        </div>
+
+        <!-- THE LEGACY -->
+        <div class="pkg-card" data-aos="fade-up" data-aos-delay="240" data-package="The Legacy Wedding Package" data-price="₹94,999">
+          <div class="pkg-tier">
+            <span class="pkg-emoji">💼</span>
+            <h3 class="pkg-name">The Legacy</h3>
+          </div>
+          <p class="pkg-tagline">The ultimate cinematic experience for grand weddings with cutting-edge features.</p>
+          <div class="pkg-price">
+            <span class="pkg-currency">₹</span>
+            <span class="pkg-amount">94,999</span>
+          </div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Everything in Precision +
+          </div>
+
+          <div class="pkg-section-label">Photography</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>450+ High-Resolution</strong> Edited Photos</li>
+          </ul>
+
+          <div class="pkg-section-label">Premium Experiences</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>360° Magic Moment Video</strong> (10-min immersive)</li>
+            <li><span class="check">◆</span> <strong>360° Photo Booth Coverage</strong></li>
+            <li><span class="check">◆</span> <strong>Multi-Cam Live Streaming</strong> for remote guests</li>
+            <li><span class="check">◆</span> Free Behind-the-Scenes Video Edit</li>
+            <li><span class="check">◆</span> Animated Custom Digital Invitation</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>Café Table Magazine-Style Album</strong></li>
+            <li><span class="check">◆</span> 1 Premium Custom-Designed Album</li>
+            <li><span class="check">◆</span> 1 Couple Album + 1 Mini Album (for parents)</li>
+          </ul>
+
+          <div class="pkg-live-badge">
+            <div class="pkg-live-dot"></div>
+            Includes Live Streaming
+          </div>
+
+          <button class="pkg-cta gold-btn" onclick="bookPackage('The Legacy Wedding Package', '₹94,999')">Book This Package</button>
+        </div>
+      </div>
+
+      <p class="pkg-note">⚠️ Travel fees may apply for locations outside base city. Raw/unedited files are not included. Album physical delivery within 3–4 weeks after proof approval.</p>
+    </div>
+
+    <!-- ── TEMPLE PANEL ─────────────────── -->
+    <div class="pkg-panel" id="panel-temple">
+      <div class="pkg-grid">
+
+        <!-- THE DIVINE -->
+        <div class="pkg-card" data-aos="fade-up" data-package="The Divine Temple Package" data-price="₹11,999">
+          <div class="pkg-tier"><span class="pkg-emoji">🙏</span><h3 class="pkg-name">The Divine</h3></div>
+          <p class="pkg-tagline">Focused coverage of a single major ritual or half-day puja.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">11,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Up to 6 Hours
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Photographer OR 1 Videographer</li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 100+ Edited Photos <strong>OR</strong> 4–6 min Highlight Video</li>
+            <li><span class="check">◆</span> Online Gallery</li>
+            <li><span class="check">◆</span> Pre-Event Consultation</li>
+          </ul>
+
+          <div class="pkg-live-badge">
+            <div class="pkg-live-dot"></div>
+            Single-Cam Live (Up to 1 Hour)
+          </div>
+
+          <button class="pkg-cta outline-btn" onclick="bookPackage('The Divine Temple Package', '₹11,999')">Enquire on WhatsApp</button>
+        </div>
+
+        <!-- THE CELEBRATIONS -->
+        <div class="pkg-card" data-aos="fade-up" data-aos-delay="100" data-package="The Celebrations Temple Package" data-price="₹24,999">
+          <div class="pkg-tier"><span class="pkg-emoji">🎉</span><h3 class="pkg-name">The Celebrations</h3></div>
+          <p class="pkg-tagline">Full-day temple events with both photography and videography.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">24,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Up to 10 Hours
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Photographer + 1 Videographer</li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>200+ Edited Photos</strong></li>
+            <li><span class="check">◆</span> Full Edited Event Video</li>
+            <li><span class="check">◆</span> 6–8 min Highlight Reel</li>
+            <li><span class="check">◆</span> Digital Invite + Online Gallery</li>
+          </ul>
+
+          <div class="pkg-live-badge">
+            <div class="pkg-live-dot"></div>
+            Single-Cam Livestream (Up to 2 Hours)
+          </div>
+
+          <button class="pkg-cta outline-btn" onclick="bookPackage('The Celebrations Temple Package', '₹24,999')">Enquire on WhatsApp</button>
+        </div>
+
+        <!-- THE RITUALS -->
+        <div class="pkg-card featured" data-aos="fade-up" data-aos-delay="200" data-package="The Rituals Temple Package" data-price="₹39,999">
+          <span class="pkg-badge">Best Value</span>
+          <div class="pkg-tier"><span class="pkg-emoji">🔔</span><h3 class="pkg-name">The Rituals</h3></div>
+          <p class="pkg-tagline">Temple festivals with processions, rituals &amp; crowd moments.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">39,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Up to 16 Hours
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Lead Photographer + 1 Videographer</li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>350+ Edited Photos</strong></li>
+            <li><span class="check">◆</span> Full Event Video + 8–10 min Cinematic Film</li>
+            <li><span class="check">◆</span> Animated Invite + Instagram Story Clip</li>
+            <li><span class="check">◆</span> Online Gallery</li>
+          </ul>
+
+          <div class="pkg-live-badge">
+            <div class="pkg-live-dot"></div>
+            Single-Cam Livestream (Up to 3 Hours)
+          </div>
+
+          <button class="pkg-cta gold-btn" onclick="bookPackage('The Rituals Temple Package', '₹39,999')">Book This Package</button>
+        </div>
+
+        <!-- THE HERITAGE -->
+        <div class="pkg-card" data-aos="fade-up" data-aos-delay="300" data-package="The Heritage Temple Package" data-price="₹59,999">
+          <div class="pkg-tier"><span class="pkg-emoji">👑</span><h3 class="pkg-name">The Heritage</h3></div>
+          <p class="pkg-tagline">Cinematic capture of full day-and-night Thiruvizha with global live stream reach.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">59,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Full Day &amp; Night · 24 Hours
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>2 Photographers + 2 Videographers</strong></li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>600+ Edited Photos</strong></li>
+            <li><span class="check">◆</span> 10–15 min Cinematic Film</li>
+            <li><span class="check">◆</span> Extended Full Event Video</li>
+            <li><span class="check">◆</span> 360° Magic Moment Clip + BTS Edit</li>
+            <li><span class="check">◆</span> Drone Coverage (if temple permits)</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>1 Luxury Album</strong> (10×10", 25 spreads)</li>
+          </ul>
+
+          <div class="pkg-live-badge">
+            <div class="pkg-live-dot"></div>
+            Multi-Cam Livestream (Up to 5 Hours) + Live Graphic Overlay
+          </div>
+
+          <button class="pkg-cta gold-btn" onclick="bookPackage('The Heritage Temple Package', '₹59,999')">Book This Package</button>
+        </div>
+      </div>
+
+      <p class="pkg-note">📜 Temple permissions must be arranged by the client in advance. Reliable internet connection required for livestreaming at venue. 🚗 Travel fees may apply outside base city. ❌ Raw files not included.</p>
+    </div>
+
+    <!-- ── SPECIAL FUNCTIONS PANEL ─────── -->
+    <div class="pkg-panel" id="panel-special">
+      <div class="pkg-grid">
+
+        <!-- MINI SPARK -->
+        <div class="pkg-card" data-aos="fade-up" data-package="The Mini Spark Special Function Package" data-price="₹10,999">
+          <div class="pkg-tier"><span class="pkg-emoji">✨</span><h3 class="pkg-name">The Mini Spark</h3></div>
+          <p class="pkg-tagline">Essential coverage for small gatherings &amp; intimate celebrations.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">10,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            5 Hours Coverage
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Photographer (On-Camera Flash)</li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>60+ High-Resolution</strong> Edited Photos</li>
+            <li><span class="check">◆</span> Photos via Google Drive</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Standard Photo Album (20 pages)</li>
+            <li><span class="check">◆</span> 1 Small Printed Frame (8×12")</li>
+          </ul>
+
+          <div class="pkg-divider"></div>
+          <p style="font-size:0.75rem;color:var(--gold)">🎁 Album Proof in 7 Days · Free Digital Invite · Online Gallery</p>
+
+          <button class="pkg-cta outline-btn" onclick="bookPackage('The Mini Spark Special Function Package', '₹10,999')">Enquire on WhatsApp</button>
+        </div>
+
+        <!-- THE CELEBRATION -->
+        <div class="pkg-card featured" data-aos="fade-up" data-aos-delay="120" data-package="The Celebration Special Function Package" data-price="₹18,999">
+          <span class="pkg-badge">Most Popular</span>
+          <div class="pkg-tier"><span class="pkg-emoji">🎊</span><h3 class="pkg-name">The Celebration</h3></div>
+          <p class="pkg-tagline">Perfect for bigger family events and stage functions.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">18,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            7 Hours Coverage
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Photographer + On-Camera Flash</li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>120+ High-Resolution</strong> Edited Photos</li>
+            <li><span class="check">◆</span> Digital Invitation Poster</li>
+            <li><span class="check">◆</span> Private Online Gallery</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Premium Album (30 pages)</li>
+            <li><span class="check">◆</span> 1 Large Printed Frame (12×18")</li>
+          </ul>
+
+          <div class="pkg-divider"></div>
+          <p style="font-size:0.75rem;color:var(--gold)">🎁 Album Proof in 7 Days · Free Digital Invite · Online Gallery</p>
+
+          <button class="pkg-cta gold-btn" onclick="bookPackage('The Celebration Special Function Package', '₹18,999')">Book This Package</button>
+        </div>
+
+        <!-- THE GRAND BLOOM -->
+        <div class="pkg-card" data-aos="fade-up" data-aos-delay="240" data-package="The Grand Bloom Special Function Package" data-price="₹24,999">
+          <div class="pkg-tier"><span class="pkg-emoji">🌸</span><h3 class="pkg-name">The Grand Bloom</h3></div>
+          <p class="pkg-tagline">Full-day events with video and drone coverage.</p>
+          <div class="pkg-price"><span class="pkg-currency">₹</span><span class="pkg-amount">24,999</span></div>
+          <div class="pkg-coverage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            8 Hours Coverage
+          </div>
+
+          <div class="pkg-section-label">Team</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Photographer + 1 Videographer</li>
+          </ul>
+
+          <div class="pkg-section-label">Deliverables</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> <strong>150+ High-Resolution</strong> Edited Photos</li>
+            <li><span class="check">◆</span> Edited Full Event Video (USB)</li>
+            <li><span class="check">◆</span> Save the Date Video <strong>OR</strong> Instagram Reel</li>
+            <li><span class="check">◆</span> <strong>Free Drone Shots</strong> (Limited Time)</li>
+          </ul>
+
+          <div class="pkg-section-label">Physical Items</div>
+          <ul class="pkg-features">
+            <li><span class="check">◆</span> 1 Premium Album + 1 Mini Album</li>
+            <li><span class="check">◆</span> 1 Printed Frame + 1 Mini Frame</li>
+          </ul>
+
+          <div class="pkg-divider"></div>
+          <p style="font-size:0.75rem;color:var(--gold)">🎁 Album Proof in 7 Days · Free Digital Invite · Online Gallery</p>
+
+          <button class="pkg-cta gold-btn" onclick="bookPackage('The Grand Bloom Special Function Package', '₹24,999')">Book This Package</button>
+        </div>
+      </div>
+
+      <p class="pkg-note">🎁 All special function packages include a Free Digital Invitation Poster, Online Gallery Access, and Fast Album Design &amp; Proofing as standard bonuses.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       BOOKING FORM
+  ═══════════════════════════════════════ -->
+  <section id="booking">
+    <div class="booking-inner">
+      <div class="booking-head" data-aos="fade-up">
+        <span class="section-tag">Book Your Date</span>
+        <h2 class="section-title">Build Your Perfect Package</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle" style="margin:0 auto;">Tell us about your event and we'll craft a personalised quote — delivered instantly to WhatsApp.</p>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="100">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="eventType">Event Type</label>
+            <select class="form-select" id="eventType">
+              <option value="">Select Event Type</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Reception">Reception</option>
+              <option value="Engagement">Engagement</option>
+              <option value="Pre-Wedding Shoot">Pre-Wedding Shoot</option>
+              <option value="Temple Festival (Kovil Thiruvizha)">Temple Festival (Kovil Thiruvizha)</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Baby Shower">Baby Shower</option>
+              <option value="Puberty Function">Puberty Function</option>
+              <option value="Corporate Event">Corporate Event</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="eventDate">Event Date</label>
+            <input type="date" class="form-input" id="eventDate" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="location">Location / Venue</label>
+            <input type="text" class="form-input" id="location" placeholder="City or Venue Name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="name">Your Name</label>
+            <input type="text" class="form-input" id="name" placeholder="Full Name" />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Hours Needed: <span id="hoursDisplay">8</span> hours</label>
+            <div class="slider-wrap">
+              <input type="range" class="form-slider" id="hoursSlider" min="4" max="24" value="8" step="1" />
+              <span class="slider-val" id="hoursVal">8h</span>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" style="margin-bottom:1rem;">Add-Ons Required</label>
+            <div class="toggle-grid">
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Photography" />
+                <span class="toggle-label"><span class="toggle-check"></span>Photography</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Videography" />
+                <span class="toggle-label"><span class="toggle-check"></span>Videography</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Livestream" />
+                <span class="toggle-label"><span class="toggle-check"></span>Livestream</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Drone Coverage" />
+                <span class="toggle-label"><span class="toggle-check"></span>Drone</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Premium Album" />
+                <span class="toggle-label"><span class="toggle-check"></span>Album</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Instagram Reels" />
+                <span class="toggle-label"><span class="toggle-check"></span>Reels</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="360° Booth" />
+                <span class="toggle-label"><span class="toggle-check"></span>360° Booth</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" name="addon" value="Pre-Wedding Shoot" />
+                <span class="toggle-label"><span class="toggle-check"></span>Pre-Wedding</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem;">
+          <button class="btn-primary" onclick="sendToWhatsApp()" style="font-size:0.78rem;padding:18px 48px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Send to WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PORTFOLIO
+       NOTE: Map over `galleryItems` array below.
+       Replace placeholder divs with:
+         <img src={item.url} alt={item.caption} />
+       or YouTube thumbnails:
+         https://img.youtube.com/vi/{VIDEO_ID}/maxresdefault.jpg
+       
+       FUTURE: Drop YouTube Data API v3 fetcher here
+       to auto-populate from Arrow Media TN channel.
+  ═══════════════════════════════════════ -->
+  <section id="portfolio">
+    <div class="portfolio-head" data-aos="fade-up">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Stories We've Told</h2>
+      <div class="gold-divider"></div>
+      <p class="section-subtitle" style="margin:0 auto;">Every frame is a moment preserved forever — browse our recent work across weddings, temple festivals, and live events.</p>
+    </div>
+
+    <!-- 
+      DEVELOPER NOTE: Replace each .gallery-item with real images.
+      galleryItems array format:
+      { url: "path/to/image.jpg", caption: "Wedding · Chennai", type: "photo|video" }
+      
+      For YouTube API auto-sync, fetch from:
+      GET https://www.googleapis.com/youtube/v3/playlistItems
+        ?part=snippet&playlistId=YOUR_UPLOADS_ID&key=YOUR_API_KEY
+      and render thumbnails via: snippet.thumbnails.maxres.url
+    -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Placeholder items — replace with real gallery data -->
+      <div class="gallery-item" data-aos="fade-up">
+        <div class="gallery-thumb">
+          <div class="gallery-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Wedding · Chennai
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Wedding Ceremony · Chennai</span></div>
+        </div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="50">
+        <div class="gallery-thumb">
+          <div class="gallery-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Temple Festival
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Kovil Thiruvizha · Madurai</span></div>
+        </div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="gallery-thumb">
+          <div class="gallery-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Couple Portrait
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Pre-Wedding Shoot · Ooty</span></div>
+        </div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+        <div class="gallery-thumb">
+          <div class="gallery-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Reception Night
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Grand Reception · Coimbatore</span></div>
+        </div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="80">
+        <div class="gallery-thumb">
+          <div class="gallery-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Aerial Drone
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Aerial Coverage · Trichy</span></div>
+        </div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="160">
+        <div class="gallery-thumb">
+          <div class="gallery-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Birthday Event
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Birthday Celebration · Salem</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-cta-wrap" data-aos="fade-up">
+      <a href="https://www.youtube.com/@arrowmediatn" target="_blank" rel="noopener" class="btn-secondary" style="display:inline-flex;align-items:center;gap:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        Watch Full Highlights on YouTube
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="testi-head" data-aos="fade-up">
+      <span class="section-tag">Client Stories</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="testi-track-wrap" data-aos="fade-up" data-aos-delay="100">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-text">"Arrow Media captured our wedding day beyond our imagination. Every emotion, every ritual — preserved with cinematic beauty. The highlight reel made us cry happy tears!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">P</div>
+            <div>
+              <div class="testi-name">Priya &amp; Karthik</div>
+              <div class="testi-event">Wedding · Chennai, 2024</div>
+              <div class="testi-google">★ Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-text">"The Kovil Thiruvizha coverage was outstanding. The multi-cam livestream reached our family in the UK seamlessly. Truly professional work from start to finish."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">S</div>
+            <div>
+              <div class="testi-name">Selvam Committee</div>
+              <div class="testi-event">Temple Festival · Madurai, 2024</div>
+              <div class="testi-google">★ Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-text">"Album delivered within 7 days as promised! The drone shots of our outdoor reception were absolutely breathtaking. Arrow Media is now our go-to studio."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Anitha &amp; Vijay</div>
+              <div class="testi-event">Reception · Coimbatore, 2024</div>
+              <div class="testi-google">★ Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-text">"We hired them for our daughter's birthday. The photos were edited beautifully and the team was so patient and friendly with the kids. Highly recommended!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div>
+              <div class="testi-name">Meena Raghavan</div>
+              <div class="testi-event">Birthday Party · Salem, 2024</div>
+              <div class="testi-google">★ Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-text">"The pre-wedding song video turned out like a Bollywood production! Everyone at the wedding was asking who made it. Worth every rupee and more."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div>
+              <div class="testi-name">Ramya &amp; Deepak</div>
+              <div class="testi-event">Pre-Wedding Shoot · Ooty, 2024</div>
+              <div class="testi-google">★ Google Review</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="testi-controls">
+      <button class="testi-btn" id="testiPrev" aria-label="Previous">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="testi-btn" id="testiNext" aria-label="Next">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       COMING SOON
+  ═══════════════════════════════════════ -->
+  <section id="coming-soon">
+    <div class="teaser-box" data-aos="fade-up">
+      <div class="teaser-glow"></div>
+      <div class="teaser-tag">Coming Soon</div>
+      <h2 class="teaser-title gold-text">Arrow Events</h2>
+      <p class="teaser-desc">Luxury LED Walls · Club Events · Corporate Stage Production · Full Event Management — Coming to Tamil Nadu in 2025.</p>
+      <a href="https://wa.me/917094126156?text=Hi%2C%20I%27m%20interested%20in%20Arrow%20Events%20LED%20Wall%20%26%20Production%20services." target="_blank" rel="noopener" class="btn-primary">
+        Express Interest on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div>
+        <h3 class="footer-brand-name gold-text">ARROW MEDIA</h3>
+        <p class="footer-tagline">Capturing Your Unforgettable Moments, Perfectly Framed.</p>
+
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 11 19.79 19.79 0 01.88 2.18 2 2 0 012.86 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          <a href="tel:+917094126156">+91 70941 26156</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          Tamil Nadu, South India
+        </div>
+
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@arrowmediatn" target="_blank" rel="noopener" class="social-link" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/917094126156" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Coverage Areas</h4>
+        <ul class="footer-links">
+          <li><a href="#booking">Chennai</a></li>
+          <li><a href="#booking">Coimbatore</a></li>
+          <li><a href="#booking">Madurai</a></li>
+          <li><a href="#booking">Trichy</a></li>
+          <li><a href="#booking">Salem &amp; Beyond</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Arrow Media. All rights reserved. Tamil Nadu, India.</p>
+      <p class="footer-copy">Crafted with ♥ for South India's finest celebrations.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       WHATSAPP FAB
+  ═══════════════════════════════════════ -->
+  <div id="wa-fab">
+    <div class="wa-tooltip" id="waTooltip">Hi Arrow Media, I'm interested!</div>
+    <a href="https://wa.me/917094126156?text=Hi%20Arrow%20Media%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" class="wa-btn" id="waFabBtn" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // ─────────────────────────────────────
+    //  INIT AOS
+    // ─────────────────────────────────────
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60
+    });
+
+    // ─────────────────────────────────────
+    //  NAVBAR SCROLL STATE
+    // ─────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ─────────────────────────────────────
+    //  MOBILE MENU
+    // ─────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+    document.querySelectorAll('.mob-link').forEach(l => {
+      l.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ─────────────────────────────────────
+    //  PACKAGE TABS
+    // ─────────────────────────────────────
+    document.querySelectorAll('.pkg-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll('.pkg-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.pkg-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + target).classList.add('active');
+      });
+    });
+
+    // ─────────────────────────────────────
+    //  HOURS SLIDER
+    // ─────────────────────────────────────
+    const slider = document.getElementById('hoursSlider');
+    const hoursDisplay = document.getElementById('hoursDisplay');
+    const hoursVal = document.getElementById('hoursVal');
+
+    slider.addEventListener('input', () => {
+      const v = slider.value;
+      hoursDisplay.textContent = v;
+      hoursVal.textContent = v + 'h';
+      // Update gradient fill
+      const pct = ((v - slider.min) / (slider.max - slider.min)) * 100;
+      slider.style.background = `linear-gradient(90deg, var(--gold) ${pct}%, rgba(201,168,76,0.2) ${pct}%)`;
+    });
+
+    // ─────────────────────────────────────
+    //  WHATSAPP BOOKING FORM
+    // ─────────────────────────────────────
+    function sendToWhatsApp() {
+      const name     = document.getElementById('name').value.trim() || 'There';
+      const type     = document.getElementById('eventType').value || 'Event';
+      const date     = document.getElementById('eventDate').value || 'TBD';
+      const location = document.getElementById('location').value.trim() || 'TBD';
+      const hours    = document.getElementById('hoursSlider').value;
+      const addons   = [...document.querySelectorAll('input[name="addon"]:checked')]
+                         .map(c => c.value).join(', ') || 'None selected';
+
+      const msg = `Hi Arrow Media! 👋\n\nI'd like to enquire about booking.\n\n` +
+        `📋 *Event Type:* ${type}\n` +
+        `👤 *Name:* ${name}\n` +
+        `📅 *Date:* ${date}\n` +
+        `📍 *Location:* ${location}\n` +
+        `⏱ *Hours Needed:* ${hours} hours\n` +
+        `✅ *Add-Ons:* ${addons}\n\n` +
+        `Please let me know availability and pricing. Thank you!`;
+
+      window.open('https://wa.me/917094126156?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    // ─────────────────────────────────────
+    //  PACKAGE QUICK-BOOK
+    // ─────────────────────────────────────
+    function bookPackage(packageName, price) {
+      const msg = `Hi Arrow Media! 👋\n\nI'm interested in *${packageName}* (${price}).\n\nCould you please confirm availability and details? Thank you!`;
+      window.open('https://wa.me/917094126156?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    // ─────────────────────────────────────
+    //  TESTIMONIAL CAROUSEL
+    // ─────────────────────────────────────
+    const track = document.getElementById('testiTrack');
+    let currentSlide = 0;
+
+    function getCardWidth() {
+      const card = track.querySelector('.testi-card');
+      return card ? card.offsetWidth + 24 : 374; // card + gap
+    }
+
+    function slideTo(idx) {
+      const maxSlide = track.children.length - getVisibleCount();
+      currentSlide = Math.max(0, Math.min(idx, maxSlide));
+      track.style.transform = `translateX(-${currentSlide * getCardWidth()}px)`;
+    }
+
+    function getVisibleCount() {
+      return Math.floor(track.parentElement.offsetWidth / getCardWidth()) || 1;
+    }
+
+    document.getElementById('testiNext').addEventListener('click', () => slideTo(currentSlide + 1));
+    document.getElementById('testiPrev').addEventListener('click', () => slideTo(currentSlide - 1));
+
+    // Auto-advance
+    setInterval(() => slideTo(currentSlide + 1 > track.children.length - getVisibleCount() ? 0 : currentSlide + 1), 5000);
+
+    // ─────────────────────────────────────
+    //  DYNAMIC WHATSAPP FAB
+    //  Updates pre-filled message based on
+    //  which package section is in viewport
+    // ─────────────────────────────────────
+    const fabBtn     = document.getElementById('waFabBtn');
+    const waTooltip  = document.getElementById('waTooltip');
+
+    // Map section IDs to pre-filled messages
+    const sectionMessages = {
+      'hero':         { msg: "Hi Arrow Media, I'd like to book a shoot!", tip: "Book with Arrow Media" },
+      'services':     { msg: "Hi Arrow Media, I'd like to know more about your services.", tip: "Learn about our services" },
+      'packages':     { msg: "Hi Arrow Media, I'd like to know more about your packages.", tip: "Explore our packages" },
+      'panel-weddings': { msg: "Hi, I'm interested in a Wedding Package from Arrow Media.", tip: "Wedding Package Enquiry" },
+      'panel-temple': { msg: "Hi, I'm interested in a Temple Festival Package from Arrow Media.", tip: "Temple Package Enquiry" },
+      'panel-special':{ msg: "Hi, I'm interested in a Special Function Package from Arrow Media.", tip: "Special Function Enquiry" },
+      'portfolio':    { msg: "Hi Arrow Media, I loved your portfolio. I'd like to book!", tip: "Book after seeing portfolio" },
+      'booking':      { msg: "Hi Arrow Media, I've filled the booking form and I'd like to confirm my event.", tip: "Confirm my booking" },
+    };
+
+    let tooltipTimeout;
+
+    function updateFab(key) {
+      const data = sectionMessages[key] || sectionMessages['hero'];
+      fabBtn.href = 'https://wa.me/917094126156?text=' + encodeURIComponent(data.msg);
+      waTooltip.textContent = data.tip;
+    }
+
+    // Observe package cards for most specific context
+    document.querySelectorAll('.pkg-card').forEach(card => {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const pkg = card.dataset.package || '';
+            const price = card.dataset.price || '';
+            if (pkg) {
+              const msg = `Hi Arrow Media! 👋 I'm interested in *${pkg}* (${price}). Could you share availability?`;
+              fabBtn.href = 'https://wa.me/917094126156?text=' + encodeURIComponent(msg);
+              const shortName = pkg.split(' ').slice(0,3).join(' ');
+              waTooltip.textContent = `Enquire: ${shortName}`;
+            }
+          }
+        });
+      }, { threshold: 0.5 });
+      obs.observe(card);
+    });
+
+    // General section observer
+    document.querySelectorAll('section[id]').forEach(sec => {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) updateFab(sec.id);
+        });
+      }, { threshold: 0.3 });
+      obs.observe(sec);
+    });
+
+    // Tooltip show/hide on hover
+    const fabWrap = document.getElementById('wa-fab');
+    fabWrap.addEventListener('mouseenter', () => {
+      waTooltip.classList.add('visible');
+      clearTimeout(tooltipTimeout);
+    });
+    fabWrap.addEventListener('mouseleave', () => {
+      tooltipTimeout = setTimeout(() => waTooltip.classList.remove('visible'), 400);
+    });
+
+    // Show tooltip briefly on scroll stop
+    let scrollTimer;
+    window.addEventListener('scroll', () => {
+      waTooltip.classList.add('visible');
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => waTooltip.classList.remove('visible'), 2000);
+    }, { passive: true });
+  </script>
+</body>
+</html>
