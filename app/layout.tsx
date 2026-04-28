@@ -36,12 +36,26 @@ export const metadata: Metadata = {
     "livestreaming",
     "temple festival coverage",
   ],
-  openGraph: {
+    openGraph: {
     title: "Arrow Media – Capturing Your Unforgettable Moments",
     description:
       "Premium wedding & event photography, cinematic videography, and luxury production services.",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/AMLogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Arrow Media Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arrow Media – Capturing Your Unforgettable Moments",
+    description: "Premium wedding & event photography, cinematic videography, and luxury production services.",
+    images: ["/AMLogo.png"],
   },
 };
 
