@@ -1116,7 +1116,7 @@ export default function Page() {
             <div className="testi-avatar">P</div>
             <div>
               <div className="testi-name">Priya &amp; Karthik</div>
-              <div className="testi-event">Wedding · Chennai, 2024</div>
+              <div className="testi-event">Wedding · Chennai, July 2025</div>
               <div className="testi-google">★ Google Review</div>
             </div>
           </div>
@@ -1131,7 +1131,7 @@ export default function Page() {
             <div className="testi-avatar">S</div>
             <div>
               <div className="testi-name">Selvam Committee</div>
-              <div className="testi-event">Temple Festival · Madurai, 2024</div>
+              <div className="testi-event">Temple Festival · Madurai, Aug 2025</div>
               <div className="testi-google">★ Google Review</div>
             </div>
           </div>
@@ -1146,7 +1146,7 @@ export default function Page() {
             <div className="testi-avatar">A</div>
             <div>
               <div className="testi-name">Anitha &amp; Vijay</div>
-              <div className="testi-event">Reception · Coimbatore, 2024</div>
+              <div className="testi-event">Reception · Coimbatore, Sept 2025</div>
               <div className="testi-google">★ Google Review</div>
             </div>
           </div>
@@ -1161,7 +1161,7 @@ export default function Page() {
             <div className="testi-avatar">M</div>
             <div>
               <div className="testi-name">Meena Raghavan</div>
-              <div className="testi-event">Birthday Party · Salem, 2024</div>
+              <div className="testi-event">Birthday Party · Salem, Oct 2025</div>
               <div className="testi-google">★ Google Review</div>
             </div>
           </div>
@@ -1176,7 +1176,7 @@ export default function Page() {
             <div className="testi-avatar">R</div>
             <div>
               <div className="testi-name">Ramya &amp; Deepak</div>
-              <div className="testi-event">Pre-Wedding Shoot · Ooty, 2024</div>
+              <div className="testi-event">Pre-Wedding Shoot · Ooty, Nov 2025</div>
               <div className="testi-google">★ Google Review</div>
             </div>
           </div>
